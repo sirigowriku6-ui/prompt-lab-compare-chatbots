@@ -3,88 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prompt Lab - Compare Chatbots</title>
+<title>Prompt Lab — Compare Chatbots</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:#1E0A2E;color:#fff}
-.header{background:linear-gradient(135deg,#4C1D95,#7C3AED,#7F1D3B,#9D174D);padding:35px 20px;text-align:center}
-.header h1{font-size:30px}.header p{margin-top:8px;opacity:.9}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FAF6EF;color:#1C1917;font-family:'Inter',Arial}
+.topbar{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;padding:14px 20px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#78716C;border-bottom:1px solid #E7DDCB}
+.masthead{max-width:1100px;margin:auto;padding:28px 20px 10px;text-align:center;border-bottom:3px double #1C1917}
+.masthead .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#B5542D;font-weight:700}
+.masthead h1{font-family:'Playfair Display',Georgia,serif;font-size:56px;line-height:1;font-weight:900;letter-spacing:-1px;margin:10px 0}
+.masthead h1 em{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400;color:#B5542D}
+.masthead p{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;color:#57534E;font-size:16px;margin-top:8px}
 .container{max-width:1100px;margin:auto;padding:20px}
-.box{background:linear-gradient(145deg,#2E1065,#4C0519);border:1px solid #7C3AED;border-radius:16px;padding:20px;margin-top:18px}
-.box h2{color:#FBCFE8;margin-bottom:10px}
-textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #7C3AED;background:#1E0A2E;color:#fff;font-size:15px;margin-top:8px}
-button{background:#F472B6;color:#4C0519;border:none;padding:12px 22px;border-radius:20px;font-weight:800;cursor:pointer;margin-top:12px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-.card{background:#fff;color:#222;border-radius:16px;padding:16px;text-align:center}
-.card h3{font-size:18px}.card b{font-size:26px;display:block;margin:8px 0}
-.card span{font-size:13px;color:#555}
-.winner{border:4px solid #16A34A;position:relative}
-.winner::after{content:"🏆 WINNER";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#16A34A;color:#fff;font-size:11px;padding:3px 10px;border-radius:12px}
-.bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:6px 0}
-.fill{height:100%;background:linear-gradient(90deg,#7C3AED,#9D174D)}
-table{width:100%;border-collapse:collapse;background:#fff;color:#222;border-radius:12px;overflow:hidden;margin-top:12px;font-size:13px}
-th{background:linear-gradient(90deg,#4C1D95,#7F1D3B);color:#fff;padding:10px;text-align:left}
-td{padding:10px;border-bottom:1px solid #eee}
-.footer{text-align:center;opacity:.7;font-size:13px;padding:20px}
-@media(max-width:700px){.cards{grid-template-columns:1fr 1fr}.header h1{font-size:24px}}
+.rule{display:flex;gap:16px;align-items:center;margin:18px 0}
+.rule hr{flex:1;border:none;border-top:1px solid #E7DDCB}
+.rule span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#B5542D;font-weight:700}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.card{background:#FFFDF8;border:1px solid #E7DDCB;padding:24px}
+.card h2{font-family:'Playfair Display',serif;font-size:26px;line-height:1.1}
+.card h2 i{font-family:'Libre Baskerville',serif;font-weight:400;color:#B5542D}
+.card .sub{color:#78716C;font-size:13px;margin:8px 0 14px;line-height:1.6}
+textarea,select{width:100%;padding:13px;border:1px solid #D6CBB6;background:#FAF6EF;font-family:'Inter';font-size:14.5px;outline:none}
+textarea:focus{border-color:#B5542D}
+label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#78716C;margin-top:14px;display:block}
+button{background:#1C1917;color:#FAF6EF;border:none;padding:13px 22px;font-weight:700;letter-spacing:.5px;cursor:pointer;margin-top:14px;width:100%}
+button:hover{background:#B5542D}
+.note{margin-top:12px;font-size:12.5px;color:#78716C;line-height:1.6;border-top:1px dashed #E7DDCB;padding-top:10px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.result{border:1px solid #E7DDCB;padding:16px;background:#fff}
+.result.winner{border:2px solid #B5542D;background:#FFF7ED;position:relative}
+.result.winner::before{content:"★ EDITOR'S CHOICE";position:absolute;top:-10px;left:12px;background:#B5542D;color:#fff;font-size:10px;letter-spacing:1px;padding:3px 8px}
+.result h3{font-family:'Playfair Display',serif;font-size:20px}
+.result b{font-size:32px;font-family:'Playfair Display',serif}
+.result .bar{height:6px;background:#EDE6D6;margin:10px 0}
+.result .fill{height:100%;background:#B5542D}
+.result p{font-size:12.5px;color:#78716C;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#78716C;border-bottom:2px solid #1C1917;padding:10px 8px}
+td{padding:11px 8px;border-bottom:1px solid #E7DDCB;vertical-align:top;line-height:1.5}
+.tips{columns:2;column-gap:20px;font-size:13.5px;line-height:1.8}
+.tips b{color:#B5542D}
+.quote{font-family:'Libre Baskerville',serif;font-style:italic;font-size:20px;line-height:1.5;text-align:center;padding:10px 20px}
+.footer{text-align:center;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#A8A29E;padding:24px;border-top:1px solid #E7DDCB;margin-top:10px}
+@media(max-width:760px){.masthead h1{font-size:38px}.grid{grid-template-columns:1fr}.tips{columns:1}.result-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="header">
-<h1>💜 Prompt Lab — Compare Chatbots 🍷</h1>
-<p>Prompt Engineering + Chatbot Comparison • One Prompt, 4 Chatbots, Who Wins?</p>
+<div class="topbar"><span>Vol. 01 — Prompt Engineering</span><span>Udupi • India</span><span>By Srigowri</span></div>
+<div class="masthead">
+<div class="kicker">The Comparison Issue</div>
+<h1>Prompt <em>Lab</em></h1>
+<p>One prompt, four chatbots, one honest verdict — who writes, codes and explains best?</p>
 </div>
-
 <div class="container">
-<div class="box">
-<h2>✍️ Step 1: Write Your Prompt</h2>
-<textarea id="prompt" rows="3" placeholder="Try: Write a poem about Udupi beach in simple English... Or: Write Python code to check prime number...">Write a poem about Udupi beach in simple English</textarea>
-<label style="display:block;margin-top:12px">Prompt Type:</label>
+<div class="rule"><hr><span>01 — The Experiment</span><hr></div>
+<div class="grid">
+<div class="card">
+<h2>Write your <i>prompt.</i></h2>
+<p class="sub">Type as you would type in ChatGPT. Then choose what kind of prompt it is. The Lab will compare all four chatbots for that type.</p>
+<textarea id="prompt" rows="4">Write a poem about Udupi beach in simple English</textarea>
+<label>Prompt Type</label>
 <select id="type">
-<option value="creative">🎨 Creative (Poem / Story / Caption)</option>
-<option value="coding">💻 Coding (Python / JS / Debug)</option>
-<option value="explain">📚 Explain (Learn a Topic)</option>
-<option value="business">💼 Business (Email / Resume / Idea)</option>
+<option value="creative">Creative — Poem / Story / Caption</option>
+<option value="coding">Coding — Python / JS / Debug</option>
+<option value="explain">Explain — Learn a Topic</option>
+<option value="business">Business — Email / Resume / Idea</option>
 </select>
-<button onclick="compare()">⚡ Compare All Chatbots</button>
+<button onclick="compare()">Compare All Chatbots →</button>
+<div class="note">How to read this: The score is an editorial rating for this prompt type — not a live API call. Use it to learn which chatbot fits which task.</div>
 </div>
-
-<div class="box">
-<h2>📊 Step 2: Comparison Results</h2>
-<p id="promptShow" style="opacity:.9">Your Prompt: Write a poem about Udupi beach...</p>
-<div class="cards" id="cards"></div>
+<div class="card">
+<h2>The <i>verdict.</i></h2>
+<p class="sub" id="promptShow">Prompt: Write a poem about Udupi beach...</p>
+<div class="result-grid" id="cards"></div>
+</div>
+</div>
+<div class="rule"><hr><span>02 — The Evidence</span><hr></div>
+<div class="card">
+<h2>Strengths, <i>weaknesses.</i></h2>
 <table>
 <tr><th>Chatbot</th><th>Strength</th><th>Weakness</th><th>Best For</th></tr>
-<tr><td><b>ChatGPT (OpenAI)</b></td><td>Best coding + structured answers</td><td>Sometimes too formal</td><td>Coding, Business</td></tr>
-<tr><td><b>Gemini (Google)</b></td><td>Best for simple explain + Google search</td><td>Sometimes too short</td><td>Learning, Research</td></tr>
-<tr><td><b>Claude (Anthropic)</b></td><td>Most creative + human-like writing</td><td>Slow sometimes</td><td>Poem, Story, Essay</td></tr>
-<tr><td><b>Meta AI (Meta)</b></td><td>Free + Best for casual chat + Kannada-English</td><td>Less accurate for hard code</td><td>Daily chat, Ideas</td></tr>
+<tr><td><b>ChatGPT</b><br><span style="color:#78716C">OpenAI</span></td><td>Best coding, clear structure</td><td>Sometimes too formal</td><td>Coding, Business</td></tr>
+<tr><td><b>Gemini</b><br><span style="color:#78716C">Google</span></td><td>Best simple explain, search</td><td>Sometimes too short</td><td>Learning, Research</td></tr>
+<tr><td><b>Claude</b><br><span style="color:#78716C">Anthropic</span></td><td>Most creative, human-like</td><td>Slow sometimes</td><td>Poem, Story, Essay</td></tr>
+<tr><td><b>Meta AI</b><br><span style="color:#78716C">Meta</span></td><td>Free, best casual chat</td><td>Less accurate for hard code</td><td>Daily chat, Ideas</td></tr>
 </table>
 </div>
-
-<div class="box">
-<h2>🧠 Step 3: Prompt Engineering Tips (What I Learned)</h2>
-<p style="line-height:1.8">
-<b>1. Role:</b> Start with "You are a..." → <code>You are a teacher</code><br>
-<b>2. Task:</b> Clear verb → <code>Explain / Write / Create / Debug</code><br>
-<b>3. Context:</b> Who is it for? → <code>For a 10-year-old / For interview</code><br>
-<b>4. Format:</b> How to show? → <code>In 5 bullet points / In table / In poem</code><br>
-<b>5. Example:</b> Give 1 example → Chatbot copies your style<br>
-<b>6. Constraint:</b> Limit → <code>In 100 words / In simple English</code><br><br>
-<b>Bad Prompt:</b> Write about AI<br>
-<b>Good Prompt:</b> You are a teacher. Explain AI to a 10-year-old in simple Kannada-English, in 5 bullet points with 1 example.
-</p>
+<div class="rule"><hr><span>03 — The Craft</span><hr></div>
+<div class="card">
+<h2>How to write a <i>good prompt.</i></h2>
+<p class="sub">A good prompt is not long. It is clear: Role + Task + Context + Format + Example + Limit.</p>
+<div class="tips">
+<b>1. Role —</b> You are a teacher.<br>
+<b>2. Task —</b> Explain / Write / Create / Debug.<br>
+<b>3. Context —</b> For a 10-year-old / For interview.<br>
+<b>4. Format —</b> In 5 bullet points / In a table / As a poem.<br>
+<b>5. Example —</b> Give 1 example, chatbot copies your style.<br>
+<b>6. Limit —</b> In 100 words / In simple English.<br><br>
+<b>Weak:</b> Write about AI.<br>
+<b>Strong:</b> You are a teacher. Explain AI to a 10-year-old in simple Kannada-English, in 5 bullet points with 1 example.
 </div>
-
-<p class="footer">Made with 💜 Violet & 🍷 Wine by Srigowri • Prompt Engineering Project • Demo scores are illustrative - Real chatbot answers vary</p>
+<div class="quote">“There is no single best chatbot. The best chatbot changes with the task.”</div>
 </div>
-
+<div class="footer">Prompt Lab • Prompt Engineering + Chatbot Comparison • Made by Srigowri • Demo scores are illustrative</div>
+</div>
 <script>
 function compare(){
 let type=document.getElementById('type').value;
 let prompt=document.getElementById('prompt').value;
-document.getElementById('promptShow').innerText="Your Prompt: "+prompt;
-// Scores change based on prompt type - this is the comparison logic
+document.getElementById('promptShow').innerText="Prompt: "+prompt;
 let scores={};
 if(type==="creative") scores={ChatGPT:78,Gemini:82,Claude:95,MetaAI:88};
 if(type==="coding") scores={ChatGPT:96,Gemini:88,Claude:85,MetaAI:74};
@@ -92,13 +119,12 @@ if(type==="explain") scores={ChatGPT:85,Gemini:94,Claude:89,MetaAI:90};
 if(type==="business") scores={ChatGPT:93,Gemini:86,Claude:90,MetaAI:82};
 let winner=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
 let names={ChatGPT:"ChatGPT",Gemini:"Gemini",Claude:"Claude",MetaAI:"Meta AI"};
-let colors={ChatGPT:"#10A37F",Gemini:"#4285F4",Claude:"#D97757",MetaAI:"#0082FB"};
+let descs={ChatGPT:"Structured & precise.",Gemini:"Simple & searchable.",Claude:"Creative & human-like.",MetaAI:"Free & conversational."};
 document.getElementById('cards').innerHTML=Object.keys(scores).map(k=>`
-<div class="card ${k===winner?'winner':''}">
-<h3 style="color:${colors[k]}">${names[k]}</h3>
-<b>${scores[k]}/100</b>
+<div class="result ${k===winner?'winner':''}">
+<h3>${names[k]}</h3><b>${scores[k]}<span style="font-size:14px;color:#78716C"> / 100</span></b>
 <div class="bar"><div class="fill" style="width:${scores[k]}%"></div></div>
-<span>${k===winner?'🏆 Best for this prompt!':'Good, but not best here'}</span>
+<p>${descs[k]} ${k===winner?'Best for this prompt.':''}</p>
 </div>`).join('');
 }
 compare();
